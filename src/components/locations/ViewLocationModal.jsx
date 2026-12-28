@@ -60,8 +60,8 @@ export default function ViewLocationModal({ open, location, onClose }) {
       console.error("Erro ao remover produto:", error);
       if (error.response?.status === 404) {
         showError("❌ Produto não encontrado neste local");
-      } else if (error.response?.status === 400) {
-        showError("❌ Quantidade insuficiente em estoque");
+      } else if (error.response?.data?.error === "ProductNotInStock") {
+        showError("❌ Produto não está mais em estoque. Atualize a lista de locais.");
       } else {
         showError("❌ Erro ao remover produto");
       }
